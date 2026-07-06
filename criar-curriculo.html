@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Criar Currículo | ResumeAI</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/curriculo.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <span>Resume</span>AI
+      </a>
+
+      <div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="modelos.html">Modelos</a>
+        <a href="login.html">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="editor-container">
+    <section class="editor-panel">
+      <div class="editor-title">
+        <span class="tag">Editor</span>
+        <h1>Criar currículo</h1>
+        <p>Preencha as informações e veja a prévia em tempo real.</p>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-info">
+          <span>Progresso do currículo</span>
+          <strong id="progressoTexto">0%</strong>
+        </div>
+
+        <div class="progress-bar">
+          <div id="barraProgresso"></div>
+        </div>
+      </div>
+
+      <div class="editor-options">
+        <div class="form-group">
+          <label for="modeloCurriculo">Modelo</label>
+          <select id="modeloCurriculo">
+            <option value="moderno">Moderno</option>
+            <option value="classico">Clássico</option>
+            <option value="minimalista">Minimalista</option>
+            <option value="tech">Tech</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="corPrincipal">Cor principal</label>
+          <input type="color" id="corPrincipal" value="#8b5cf6">
+        </div>
+      </div>
+
+      <form class="resume-form">
+        <div class="form-group">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" placeholder="Ex: Paulo Roberto">
+        </div>
+
+        <div class="form-group">
+          <label for="cargo">Cargo desejado</label>
+          <select id="cargo">
+            <option value="">Selecione um cargo</option>
+            <option>Desenvolvedor Front-end</option>
+            <option>Desenvolvedor Back-end</option>
+            <option>Desenvolvedor Full Stack</option>
+            <option>Programador Java</option>
+            <option>Programador Python</option>
+            <option>Desenvolvedor Mobile</option>
+            <option>Analista de Sistemas</option>
+            <option>Analista de Dados</option>
+            <option>QA Tester</option>
+            <option>Suporte Técnico</option>
+            <option>DevOps</option>
+            <option>Estagiário de TI</option>
+            <option>Outro...</option>
+          </select>
+        </div>
+
+        <div class="form-group hidden" id="campoOutroCargo">
+          <label for="outroCargo">Outro cargo</label>
+          <input type="text" id="outroCargo" placeholder="Digite o cargo desejado">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="seuemail@email.com">
+          </div>
+
+          <div class="form-group">
+            <label for="telefone">Telefone</label>
+            <input type="text" id="telefone" placeholder="(11) 99999-9999">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" placeholder="São Paulo - SP">
+          </div>
+
+          <div class="form-group">
+            <label for="linkedin">LinkedIn</label>
+            <input type="text" id="linkedin" placeholder="linkedin.com/in/seu-perfil">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="github">GitHub</label>
+            <input type="text" id="github" placeholder="github.com/seuusuario">
+          </div>
+
+          <div class="form-group">
+            <label for="portfolio">Portfólio</label>
+            <input type="text" id="portfolio" placeholder="seusite.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="resumo">Resumo profissional</label>
+          <textarea id="resumo" placeholder="Fale sobre você, seus objetivos e suas principais habilidades."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="experiencia">Experiência</label>
+          <textarea id="experiencia" placeholder="Descreva suas experiências profissionais ou projetos."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="formacao">Formação</label>
+          <textarea id="formacao" placeholder="Ex: Ciência da Computação - UNICSUL"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="habilidades">Habilidades</label>
+          <textarea id="habilidades" placeholder="HTML, CSS, JavaScript, Java, MySQL"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="idiomas">Idiomas</label>
+          <textarea id="idiomas" placeholder="Português nativo, Inglês básico"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="cursos">Cursos e certificações</label>
+          <textarea id="cursos" placeholder="Curso de Java, Curso de MySQL, etc."></textarea>
+        </div>
+
+        <div class="actions-grid">
+          <button type="button" class="btn-primary" onclick="gerarCurriculo()">Gerar currículo</button>
+          <button type="button" class="btn-secondary" onclick="baixarWord()">Baixar Word</button>
+          <button type="button" class="btn-secondary" onclick="salvarCurriculo()">Salvar</button>
+          <button type="button" class="btn-secondary" onclick="carregarCurriculo()">Carregar</button>
+          <button type="button" class="btn-danger" onclick="limparFormulario()">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="preview-panel">
+      <div class="preview-header">
+        <div>
+          <h2>Prévia</h2>
+          <p>Visualização do currículo</p>
+        </div>
+
+        <span class="preview-badge">A4</span>
+      </div>
+
+      <div id="curriculo" class="resume-preview modelo-moderno">
+        <p class="placeholder">Preencha os dados para ver seu currículo aqui.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/curriculo.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/download.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dashboard | ResumeAI</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="protected-page">
+
+  <header class="app-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <span>Resume</span>AI
+      </a>
+
+      <div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="criar-curriculo.html">Criar currículo</a>
+        <a href="modelos.html">Modelos</a>
+        <button class="btn-logout" onclick="sair()">Sair</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+    <section class="dashboard-hero">
+      <div>
+        <span class="tag">Painel do usuário</span>
+        <h1>Olá, <span id="nomeUsuario">Usuário</span> 👋</h1>
+        <p>Gerencie seus currículos e continue evoluindo seu perfil profissional.</p>
+      </div>
+
+      <a href="criar-curriculo.html" class="btn-primary">
+        Novo currículo
+      </a>
+    </section>
+
+    <section class="dashboard-stats">
+      <article>
+        <strong id="totalCurriculos">0</strong>
+        <span>Currículos salvos</span>
+      </article>
+
+      <article>
+        <strong id="totalDownloads">0</strong>
+        <span>Downloads feitos</span>
+      </article>
+
+      <article>
+        <strong>Free</strong>
+        <span>Plano atual</span>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="dash-card">
+        <h3>Criar currículo</h3>
+        <p>Monte um currículo moderno com prévia em tempo real.</p>
+        <a href="criar-curriculo.html">Começar</a>
+      </article>
+
+      <article class="dash-card">
+        <h3>Modelos</h3>
+        <p>Veja todos os estilos disponíveis para usar no editor.</p>
+        <a href="modelos.html">Ver modelos</a>
+      </article>
+
+      <article class="dash-card">
+        <h3>Currículo salvo</h3>
+        <p>Abra o editor e carregue os dados salvos no navegador.</p>
+        <a href="criar-curriculo.html">Abrir editor</a>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

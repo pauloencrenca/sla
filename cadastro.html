@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Cadastro | ResumeAI</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="auth-page">
+    <section class="auth-card auth-card-large">
+      <a href="index.html" class="logo auth-logo">
+        <span>Resume</span>AI
+      </a>
+
+      <div class="auth-header">
+        <h1>Criar conta</h1>
+        <p>Cadastre-se para salvar e organizar seus currículos.</p>
+      </div>
+
+      <form class="auth-form">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="cadastroNome">Nome</label>
+            <input type="text" id="cadastroNome" placeholder="Paulo">
+          </div>
+
+          <div class="form-group">
+            <label for="cadastroSobrenome">Sobrenome</label>
+            <input type="text" id="cadastroSobrenome" placeholder="Roberto">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cadastroEmail">E-mail</label>
+          <input type="email" id="cadastroEmail" placeholder="seuemail@email.com">
+        </div>
+
+        <div class="form-group">
+          <label for="cadastroSenha">Senha</label>
+          <input
+            type="password"
+            id="cadastroSenha"
+            placeholder="Crie uma senha"
+            oninput="verificarForcaSenha()"
+          >
+        </div>
+
+        <div class="password-strength">
+          <div id="barraSenha"></div>
+        </div>
+
+        <p id="textoSenha" class="password-text">Digite uma senha.</p>
+
+        <div class="form-group">
+          <label for="confirmarSenha">Confirmar senha</label>
+          <input type="password" id="confirmarSenha" placeholder="Repita sua senha">
+        </div>
+
+        <label class="terms">
+          <input type="checkbox" id="aceitarTermos">
+          <span>Eu aceito os termos de uso e a política de privacidade.</span>
+        </label>
+
+        <button type="button" class="btn-primary full" onclick="cadastrarUsuario()">
+          Criar conta
+        </button>
+
+        <div class="divider">
+          <span></span>
+          <p>ou</p>
+          <span></span>
+        </div>
+
+        <button type="button" class="btn-google full">
+          Entrar com Google
+        </button>
+      </form>
+
+      <p class="auth-link">
+        Já tem conta?
+        <a href="login.html">Entrar agora</a>
+      </p>
+
+      <a href="index.html" class="back-link">Voltar para Home</a>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
