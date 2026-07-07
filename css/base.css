@@ -1,0 +1,164 @@
+/* =========================================
+   RESUMEAI - BASE
+   Reset, variáveis e estilos globais
+========================================= */
+
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* VARIÁVEIS GLOBAIS */
+
+:root {
+  /* Cores principais */
+  --color-background: #09090b;
+  --color-background-soft: #0f0f13;
+
+  --color-surface: #18181b;
+  --color-surface-soft: #1f1f24;
+  --color-surface-hover: #27272a;
+
+  --color-primary: #8b5cf6;
+  --color-primary-hover: #a855f7;
+  --color-primary-soft: rgba(139, 92, 246, 0.14);
+
+  --color-text: #ffffff;
+  --color-text-soft: #a1a1aa;
+  --color-text-muted: #71717a;
+
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  /* Layout */
+  --container-width: 1280px;
+  --container-padding: 24px;
+
+  /* Espaçamentos */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Radius */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 999px;
+
+  /* Sombras */
+  --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.38);
+  --shadow-purple: 0 24px 90px rgba(139, 92, 246, 0.14);
+
+  /* Transição */
+  --transition-fast: 0.25s ease;
+}
+
+/* BASE */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+/* Luz roxa suave no fundo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.18), transparent 34%),
+    radial-gradient(circle at 85% 55%, rgba(139, 92, 246, 0.08), transparent 32%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ELEMENTOS BASE */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* SELEÇÃO DE TEXTO */
+
+::selection {
+  background: var(--color-primary);
+  color: white;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-hover);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* BACKGROUND GRID */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+  pointer-events: none;
+  z-index: -2;
+}

@@ -1,9 +1,5 @@
-.container{
-
-max-width:1200px;
-
-margin:auto;
-
-padding:0 24px;
-
-}
+@import url("base.css");
+@import url("layout.css");
+@import url("components.css");
+@import url("home.css");
+@import url("responsive.css");

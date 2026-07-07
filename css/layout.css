@@ -1,0 +1,111 @@
+/* =========================================
+   RESUMEAI - LAYOUT
+   Containers, header e estruturas globais
+========================================= */
+
+/* CONTAINER GLOBAL */
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+/* HEADER / NAVBAR */
+
+.header {
+  position: fixed;
+  top: 35px;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+.navbar {
+  width: 100%;
+}
+
+.navbar-container {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: rgba(24, 24, 27, 0.72);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* LOGO */
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--color-text);
+}
+
+.logo span {
+  color: var(--color-primary);
+}
+
+/* LINKS DA NAVBAR */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.nav-links a {
+  color: var(--color-text-soft);
+  font-size: 15px;
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+
+.nav-links a:hover {
+  color: var(--color-text);
+}
+
+/* AÇÕES DA NAVBAR */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.login-btn {
+  color: var(--color-text-soft);
+  font-weight: 700;
+  transition: var(--transition-fast);
+}
+
+.login-btn:hover {
+  color: var(--color-text);
+}
+
+.primary-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 18px;
+  border-radius: var(--radius-full);
+
+  background: var(--color-primary);
+  color: white;
+
+  font-weight: 800;
+  transition: var(--transition-fast);
+}
+
+.primary-btn:hover {
+  background: var(--color-primary-hover);
+  transform: translateY(-3px);
+}
